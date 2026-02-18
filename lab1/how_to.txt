@@ -1,0 +1,59 @@
+# Загрузить файлы в кластер
+scp lab1.c job_simple.sbatch cluster.ru:~/lab1/
+
+# Подключиться к кластеру
+ssh cluster.ru
+cd ~/lab1
+
+# Запустить задание
+sbatch job_simple.sbatch
+
+# Проверить статус
+squeue -u $USER
+
+# После завершения посмотреть результаты
+ls -la results_*.txt
+cat results_*.txt
+
+# Скопировать результаты на свой компьютер
+# (выполняется на локальной машине)
+scp cluster.ru:~/lab1/results_*.txt .
+
+
+
+
+
+
+# Загрузка файлов в кластер
+scp lab1.c job.sbatch run_experiments.sh job_array.sbatch plot.grp cluster.ru:~/home/pvt/lab1/
+
+# Подключение к кластеру
+ssh cluster.ru
+cd ~/home/pvt/lab1
+
+# Запуск одного задания
+sbatch job.sbatch
+
+# Запуск массива заданий
+sbatch job_array.sbatch
+
+# Проверка очереди
+squeue -u $USER
+
+# Отмена задания
+scancel <JOB_ID>
+
+# Интерактивный сеанс для отладки
+salloc -N 2 -n 2 --ntasks-per-node=1 -t 00:10:00
+# После выделения ресурсов:
+mpirun ./mpi_benchmark 100 1048576
+
+# Просмотр информации об узлах
+sinfo
+scontrol show nodes
+
+# Просмотр результатов
+cat results_*.txt
+
+# Построение графиков после получения результатов
+gnuplot plot.gp
