@@ -107,10 +107,10 @@ int main(int argc, char **argv)
         }
         double global_avg = sum / size;
         
-        printf("%zu,%.5f\n", bytes_in_message, global_avg);
+        printf("%zu,%.9f\n", bytes_in_message, global_avg);
         
-        fprintf(stderr, "!!Min time: %.5f s\n", all_times[0]);
-        fprintf(stderr, "!!Max time: %.5f s\n", all_times[size-1]);
+        fprintf(stderr, "!!Min time: %.10f s\n", all_times[0]);
+        fprintf(stderr, "!!Max time: %.10f s\n", all_times[size-1]);
         
         free(all_times);
     }
